@@ -15,17 +15,23 @@ Access - Service Auth - Create Service Token
 
 建两个 policy，一条为默认阻挡所有访问，一条为放行携带了 token 的请求。
 
-#### 阻挡 policy
-name: block all
-action: block
-Session duration: No duration, expires immediately
-Include: everyone
+#### 阻挡 Policy
 
-#### 放行 token policy
-name: token base
-action: service auth (注意不是 allow，选了 allow 不生效)
-Session duration: 24h （或者其他你指定的）
-Include: Any Access Service Token
+| 属性               | 值                             |
+|-------------------|--------------------------------|
+| name              | block all                      |
+| action            | block                          |
+| Session duration   | No duration, expires immediately|
+| Include           | everyone                       |
+
+#### 放行 Token Policy
+
+| 属性               | 值                                  |
+|-------------------|-------------------------------------|
+| name              | token base                          |
+| action            | service auth (注意不是 allow，选了 allow 不生效) |
+| Session duration   | 24h （或者其他你指定的）          |
+| Include           | Any Access Service Token            |
 
 ### 4. 在 application 里关联 policy
 ![image](https://github.com/user-attachments/assets/bddac9cd-6c41-4a40-a3f7-6296f7f2feb3)
