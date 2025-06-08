@@ -41,4 +41,20 @@ Access - Service Auth - Create Service Token
 注意在 application - Basic information - Public hostname 中域名要包含上所有的子域名和 dev 域名以及自定义域名
 ![image](https://github.com/user-attachments/assets/86f3b8d4-d258-41bd-9db2-9304ae5cf730)
 
+### 6. 检查测试
+`curl -H "CF-Access-Client-Id: 1.access" \`
+     `-H "CF-Access-Client-Secret: 2" \`
+     `https://your-resource-url.com`
 
+把 1 和 2 换成自己的密钥即可。正常情况会展示资源内容。
+
+如果不携带 token，则会返回 302 跳转到登录页面
+````html
+<html>
+<head><title>302 Found</title></head>
+<body>
+<center><h1>302 Found</h1></center>
+<hr><center>cloudflare</center>
+</body>
+</html>
+````
