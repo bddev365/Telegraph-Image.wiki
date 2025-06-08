@@ -42,9 +42,11 @@ Access - Service Auth - Create Service Token
 ![image](https://github.com/user-attachments/assets/86f3b8d4-d258-41bd-9db2-9304ae5cf730)
 
 ### 6. 检查测试
-`curl -H "CF-Access-Client-Id: 1.access" \`
-     `-H "CF-Access-Client-Secret: 2" \`
-     `https://your-resource-url.com`
+````
+curl -H "CF-Access-Client-Id: 1.access" \
+     -H "CF-Access-Client-Secret: 2" \
+     https://your-resource-url.com
+````
 
 把 1 和 2 换成自己的密钥即可。正常情况会展示资源内容。
 
