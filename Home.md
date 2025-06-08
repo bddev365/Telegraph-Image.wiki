@@ -1,38 +1,38 @@
-Welcome to the Telegraph-Image wiki!
 
 ## 使用 ZeroTrust 为 Telegraph-Image 增加 Token Auth 认证
 
-1. 在 Cloudflare Page 中启用 access
+### 1. 在 Cloudflare Page 中启用 access
 
 Setting - General - Policy - Enable
 ![image](https://github.com/user-attachments/assets/c06ee3ef-34c7-44be-a07a-c29468ccb018)
 
-2. 在 ZeroTrust 中新建 Service Token
+### 2. 在 ZeroTrust 中新建 Service Token
 Access - Service Auth - Create Service Token
 名字和有效期可以自行决定
 ![image](https://github.com/user-attachments/assets/f613c0bd-d7ed-499a-a719-b0fa0a1c3179)
 
-3. 新建 policy
+### 3. 新建 policy
 
 建两个 policy，一条为默认阻挡所有访问，一条为放行携带了 token 的请求。
 
-### 阻挡 policy
+#### 阻挡 policy
 name: block all
 action: block
 Session duration: No duration, expires immediately
 Include: everyone
 
-### 放行 token policy
+#### 放行 token policy
 name: token base
 action: service auth (注意不是 allow，选了 allow 不生效)
 Session duration: 24h （或者其他你指定的）
 Include: Any Access Service Token
 
-4. 在 application 里关联 policy
+### 4. 在 application 里关联 policy
 ![image](https://github.com/user-attachments/assets/bddac9cd-6c41-4a40-a3f7-6296f7f2feb3)
 
 
-5. 注意在 application - Basic information - Public hostname 中域名要包含上所有的子域名和 dev 域名以及自定义域名
+### 5. 包含访问域名
+注意在 application - Basic information - Public hostname 中域名要包含上所有的子域名和 dev 域名以及自定义域名
 ![image](https://github.com/user-attachments/assets/86f3b8d4-d258-41bd-9db2-9304ae5cf730)
 
 
