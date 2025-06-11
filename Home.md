@@ -38,8 +38,9 @@ Access - Service Auth - Create Service Token
 
 
 ### 5. 包含访问域名
-注意在 application - Basic information - Public hostname 中域名要包含上所有的子域名和 dev 域名以及自定义域名
-![image](https://github.com/user-attachments/assets/86f3b8d4-d258-41bd-9db2-9304ae5cf730)
+注意在 application - Basic information - Public hostname 中域名要包含上所有的子域名和 dev 域名以及自定义域名。路径只设置 /upload 这样可以保证图片本身可以公开访问。虽然网站首页也能看到，但是上传时候会失败。
+
+![image](https://github.com/user-attachments/assets/4bdffbf5-1344-4f3d-8b4c-7231fb6092a8)
 
 ### 6. 检查测试
 ````
